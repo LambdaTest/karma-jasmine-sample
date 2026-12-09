@@ -1,7 +1,4 @@
-
-# List the start up tasks. You can start them in parallel in multiple terminals. See https://www.gitpod.io/docs/config-start-tasks/
+# Set LT_USERNAME and LT_ACCESS_KEY as Gitpod variables. npm test starts and stops the TestMu AI tunnel itself.
 tasks:
-  - before: wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip && unzip LT_Linux.zip 
-    init: npm install
-    command: ./LT  --user $LT_USERNAME --key $LT_ACCESS_KEY --tunnelName jasmine &
-  - command: sleep 25 && npm test
+  - init: npm install
+    command: npm test

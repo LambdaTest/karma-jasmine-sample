@@ -17,8 +17,7 @@ With TestMu AI (Formerly LambdaTest), you can perform End-to-End (E2E) testing b
 
 ### Prerequisites
 
-- Node.js (latest recommended): download from [nodejs.org](https://nodejs.org/en/)
-- karma-cli: `npm install -g karma-cli`
+- Node.js 20.19 or later: download from [nodejs.org](https://nodejs.org/en/)
 - A [TestMu AI](https://www.testmuai.com/) account with your username and access key
 
 ### Setup
@@ -27,7 +26,7 @@ Clone and install dependencies:
 
 ```bash
 git clone https://github.com/LambdaTest/karma-jasmine-sample && cd karma-jasmine-sample
-npm install -g karma-cli && npm install
+npm install
 ```
 
 Set your credentials as environment variables.
@@ -37,30 +36,22 @@ Set your credentials as environment variables.
 ```bash
 export LT_USERNAME="YOUR_USERNAME"
 export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
-export LT_TUNNEL="YOUR_TUNNEL_NAME"
 ```
 
 **Windows:**
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
-set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
-set LT_TUNNEL="YOUR_TUNNEL_NAME"
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
 ```
 
 ### Run tests
 
-```
-karma start karma.conf.js
-```
-
-Or:
-
-```
+```bash
 npm test
 ```
 
-View results on your TestMu AI dashboard.
+The tests run in Chrome (latest) on Windows 11. The command exits with a non-zero code if any test fails, and the session on your TestMu AI dashboard is marked passed or failed to match.
 
 ### Avoid timeouts with `pseudoActivityInterval`
 
@@ -76,19 +67,15 @@ customLaunchers: {
 
 The `pseudoActivityInterval` defaults to `0`. Set it to a value greater than `0` (for example, `5000` ms) to send regular heartbeats and avoid session timeouts.
 
-### Local testing with TestMu AI Tunnel
+### TestMu AI Tunnel
 
-To test locally hosted apps, set up the TestMu AI tunnel. OS-specific guides:
+Karma serves the tests from your machine, so the cloud browser reaches them through a TestMu AI tunnel. `karma.conf.js` starts the tunnel with [@lambdatest/node-tunnel](https://www.npmjs.com/package/@lambdatest/node-tunnel) before the browser launches, gives it a unique name, and stops it when Karma exits. You do not need to start a tunnel yourself.
+
+To learn more about the tunnel, see the OS-specific guides:
 
 - [Local Testing on Windows](https://www.testmuai.com/support/docs/local-testing-for-windows/)
 - [Local Testing on macOS](https://www.testmuai.com/support/docs/local-testing-for-macos/)
 - [Local Testing on Linux](https://www.testmuai.com/support/docs/local-testing-for-linux/)
-
-Add the following to your capabilities:
-
-```js
-tunnel: true,
-```
 
 ## Contributions
 
