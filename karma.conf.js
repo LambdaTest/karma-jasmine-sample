@@ -1,7 +1,7 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/latest/config/configuration-file.html
 
-const LambdaTunnel = require('@lambdatest/node-tunnel');
+import LambdaTunnel from '@lambdatest/node-tunnel';
 
 const user = process.env.LT_USERNAME;
 const accessKey = process.env.LT_ACCESS_KEY;
@@ -31,7 +31,7 @@ function lambdatestFramework(emitter, launcher, tunnel) {
 }
 lambdatestFramework.$inject = ['emitter', 'launcher', 'lambdatestTunnel'];
 
-module.exports = async function (config) {
+export default async function (config) {
   if (!user || !accessKey) {
     throw new Error('Set LT_USERNAME and LT_ACCESS_KEY before running the tests.');
   }
@@ -100,4 +100,4 @@ module.exports = async function (config) {
     singleRun: true,
     autoWatch: false
   });
-};
+}
