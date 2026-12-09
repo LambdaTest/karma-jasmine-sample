@@ -4,3 +4,6 @@ lt.log
 LT
 LT_Linux.zip
 .idea
+.lambdatest/
+*.log
+ltcupdate
